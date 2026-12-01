@@ -17,7 +17,6 @@ class ChildStub {}
 
 const pages = [
   ['General', 'general'],
-  ['Changelog', 'changelog'],
   ['Libraries', 'libraries'],
   ['System info', 'system-info'],
   ['Server settings', 'server-settings'],
@@ -114,11 +113,11 @@ describe('About page navigation', () => {
     component.navigateToTab('/about/general');
     expect(navigate).not.toHaveBeenCalled();
     const tabs = harness.fixture.debugElement.query(By.directive(TabsStub)).componentInstance as TabsStub;
-    tabs.value.set('/about/changelog');
+    tabs.value.set('/about/libraries');
     await harness.fixture.whenStable();
-    expect(router.url).toBe('/about/changelog');
-    expect(tabs.value()).toBe('/about/changelog');
-    component.navigateToTab('/about/changelog');
+    expect(router.url).toBe('/about/libraries');
+    expect(tabs.value()).toBe('/about/libraries');
+    component.navigateToTab('/about/libraries');
     expect(navigate).toHaveBeenCalledTimes(1);
   });
 });

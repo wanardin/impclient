@@ -2,16 +2,9 @@
 
 :host {
   display: flex;
-  position: fixed;
+  align-items: center;
+  position: relative;
   gap: p2r(8);
-  bottom: p2r(24);
-  right: p2r(24);
-  z-index: 5000;
-
-  @include breakpoint(-milli) {
-    bottom: p2r(16);
-    right: p2r(16);
-  }
 
   h6 {
     margin: 0;
@@ -20,8 +13,9 @@
 
 .preview-alert-wrap {
   position: absolute;
-  bottom: p2r(43);
+  top: calc(100% + #{p2r(8)});
   right: 0;
+  z-index: 5000;
   display: flex;
   flex-direction: column;
   min-width: p2r(250);
@@ -29,14 +23,11 @@
 
 .helpdesk-modal {
   position: absolute;
-  bottom: p2r(43);
+  top: calc(100% + #{p2r(8)});
   right: 0;
+  z-index: 5000;
   display: flex;
   flex-direction: column;
-
-  @include breakpoint(-milli) {
-    bottom: p2r(43);
-  }
 }
 
 .helpdesk-modal-content {
@@ -82,14 +73,11 @@
 
 .alert-stream-modal {
   position: absolute;
-  bottom: p2r(43);
+  top: calc(100% + #{p2r(8)});
   right: 0;
+  z-index: 5000;
   display: flex;
   flex-direction: column;
-
-  @include breakpoint(-milli) {
-    bottom: p2r(43);
-  }
 }
 
 .alert-stream-modal-list-scroller {

@@ -85,29 +85,25 @@
     <sh-divider>Or without a local configuration</sh-divider>
   }
 
-  <sh-card appKeyboardAction role="link" class="type-a actionable" [routerLink]="['/restore-from-files']">
-    <img src="assets/images/backup.png" alt="" width="48px" />
-    <div class="text">
+  <div class="restore-types">
+    <sh-card class="type-a">
       <h3 i18n>Direct restore from backup files</h3>
       <p i18n>Point to your backup files and restore from there.</p>
-    </div>
-    <button shButton tabindex="-1" i18n>
-      Start
-      <sh-icon>play-circle</sh-icon>
-    </button>
-  </sh-card>
+      <a shButton class="raised primary" [routerLink]="['/restore-from-files']" i18n>
+        Start
+        <sh-icon>play-circle</sh-icon>
+      </a>
+    </sh-card>
 
-  <sh-card appKeyboardAction role="link" class="type-a actionable" [routerLink]="['/restore/from-config']">
-    <img src="assets/images/restore.png" alt="" width="48px" />
-    <div class="text">
+    <sh-card class="type-a">
       <h3 i18n>Restore from configuration</h3>
       <p i18n>Load destination from an exported job</p>
-    </div>
-    <button shButton tabindex="-1" i18n>
-      Start
-      <sh-icon>play-circle</sh-icon>
-    </button>
-  </sh-card>
+      <a shButton class="raised primary" [routerLink]="['/restore/from-config']" i18n>
+        Start
+        <sh-icon>play-circle</sh-icon>
+      </a>
+    </sh-card>
+  </div>
 
   @if (restoreDrafts().length) {
     <sh-divider i18n>Or continue a direct restore</sh-divider>

@@ -219,8 +219,8 @@
 
   <div class="footer">
     @if (!accepts() && !isByBackupSettings() && customRemoteMode() === null && !searchMode()) {
-      <sh-toggle class="primary raised browse-files-toggle" i18n>
-        Show hidden {{ showFiles() ? 'files' : 'folders' }}
+      <sh-toggle class="primary raised browse-files-toggle" i18n="@@58727447855418452">
+        Show hidden {{ showFiles() ? 'arquivos ocultos' : 'pastas ocultas' }}
         <input type="checkbox" [formField]="showHiddenField" />
       </sh-toggle>
     }

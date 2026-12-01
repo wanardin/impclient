@@ -14,7 +14,7 @@
         (click)="checkForUpdates()"
         [disabled]="checkingForUpdates()"
         [class.loading]="checkingForUpdates()">
-        Check for updates
+        Verificar atualizações
       </button>
 
       @if (updateInstall.installSupported() && serverState()?.UpdatedVersion) {
@@ -42,7 +42,7 @@
         </a>
       }
     } @else if (serverState()?.UpdaterState === 'Checking') {
-      <button shButton disabled>Checking for updates …</button>
+      <button shButton disabled>Verificando atualizações …</button>
     }
 
     @if (updateInstall.canCancel()) {
@@ -53,7 +53,7 @@
   @if (checkResult() === 'error') {
     <p class="update-check-result error" i18n>Could not check for updates: {{ serverState()?.UpdateCheckError }}</p>
   } @else if (checkResult() === 'up-to-date') {
-    <p class="update-check-result" i18n>You are running the latest version</p>
+    <p class="update-check-result" i18n>Você está executando a versão mais recente</p>
   }
 
   @if (updateInstall.installing()) {
@@ -72,14 +72,14 @@
   }
 
   @if (databaseFieldsEncrypted() === true) {
-    <p class="database-encryption" i18n>The server database is encrypted.</p>
+    <p class="database-encryption" i18n>O banco de dados do servidor esta encriptado</p>
   } @else if (databaseFieldsEncrypted() === false) {
     <p class="database-encryption" i18n>The server database is not encrypted.</p>
   }
 
   @if (preloadSettingsPaths().length > 0) {
     <div class="preload-paths">
-      <p i18n>Preload settings are read from these files, in this order:</p>
+      <p i18n>As configurações de pré-carregamento são lidas a partir destes arquivos, nesta ordem:</p>
       <ul>
         @for (entry of preloadSettingsPaths(); track $index) {
           <li>
@@ -95,5 +95,22 @@
     </div>
   }
 
-  <div>{{ generalInfo() }}</div>
+  <div class="about-imp-save">
+    <p>
+      O <strong>Imp Save</strong> é um <em>fork</em> personalizado da interface gráfica web <code>ngclient</code> do
+      <strong>Duplicati</strong>, desenvolvido para oferecer uma experiência de backup e sincronização alinhada à
+      identidade visual e aos padrões operacionais da família Imp.
+    </p>
+    <p>
+      Sob o ponto de vista arquitetural, o Imp Save atua como camada de apresentação (<em>frontend</em>) integrada
+      diretamente ao motor de execução do software <strong>Duplicati</strong> (serviço backend, API REST e eventos em
+      tempo real). Por preservar integralmente o motor e os contratos de comunicação originais, o Imp Save mantém o
+      mesmo padrão de versionamento das compilações do Duplicati e pode ser atualizado diretamente a partir das mesmas
+      fontes e canais oficiais de distribuição.
+    </p>
+    <p>
+      A interface <code>ngclient</code> é um projeto <em>open source</em> (licença MIT), o que permite livremente o
+      uso, a criação de derivados, modificações visuais e customizações técnicas.
+    </p>
+  </div>
 </section>

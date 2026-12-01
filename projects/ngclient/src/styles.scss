@@ -10,6 +10,25 @@
 //   overflow: hidden;
 // }
 
+// Brand primary palette (green, anchored to #3fa266)
+html body {
+  --primary-1: light-dark(hsl(144, 52%, 95%), hsl(144, 52%, 9.5%));
+  --primary-2: light-dark(hsl(144, 52%, 90%), hsl(144, 52%, 15%));
+  --primary-3: light-dark(hsl(144, 52%, 85%), hsl(144, 52%, 22.5%));
+  --primary-4: light-dark(hsl(144, 52%, 80%), hsl(144, 52%, 30%));
+  --primary-5: light-dark(hsl(144, 52%, 75%), hsl(144, 52%, 37.5%));
+  --primary-6: light-dark(hsl(144, 52%, 65%), hsl(144, 52%, 42%));
+  --primary-7: light-dark(hsl(144, 52%, 55%), hsl(144, 52%, 46%));
+  --primary-8: light-dark(hsl(144, 44%, 44%), hsl(144, 48%, 48%));
+  --primary-9: light-dark(hsl(144, 48%, 36%), hsl(144, 52%, 58%));
+  --primary-10: light-dark(hsl(144, 52%, 28%), hsl(144, 52%, 70%));
+  --primary-11: light-dark(hsl(144, 52%, 18%), hsl(144, 52%, 85%));
+  --primary-12: light-dark(hsl(144, 52%, 7%), hsl(144, 52%, 96%));
+  --primary-g2: linear-gradient(180deg, hsl(144, 48%, 52%) 0%, hsl(144, 44%, 44%) 50%);
+  --primary-g3: linear-gradient(180deg, hsl(144, 52%, 62%) 0%, hsl(144, 44%, 44%) 50%);
+  --primary-rgb-900: 20, 83, 45;
+}
+
 body {
   .spacer {
     flex: 1 0;

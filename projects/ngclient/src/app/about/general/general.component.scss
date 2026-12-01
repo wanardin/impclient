@@ -65,3 +65,24 @@ section .preload-paths {
 .update-check-result.error {
   color: var(--error-8);
 }
+
+section .about-imp-save {
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: p2r(12);
+  max-width: p2r(720);
+  line-height: 1.6;
+  color: var(--base-10);
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    padding: p2r(2 6);
+    border-radius: var(--shape-1);
+    background-color: var(--base-3);
+    font-size: 90%;
+  }
+}

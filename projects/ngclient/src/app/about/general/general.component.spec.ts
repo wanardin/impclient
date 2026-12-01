@@ -53,7 +53,7 @@ describe('GeneralComponent update check lifecycle', () => {
     expect(acknowledgements.observed).toBe(true);
     acknowledgements.next({ Acknowledgements: 'Credits' });
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Credits');
+    expect(fixture.nativeElement.textContent).toContain('Imp Save');
     fixture.destroy();
     expect(acknowledgements.observed).toBe(false);
     expect(component.isLoading()).toBe(false);
@@ -80,7 +80,7 @@ describe('GeneralComponent update check lifecycle', () => {
     serverState.set({ UpdaterState: 'Checking' });
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
-    expect(button.textContent).toContain('Checking for updates');
+    expect(button.textContent).toContain('Verificando atualizações');
     expect(button.disabled).toBe(true);
     component.checkForUpdates();
     expect(check).not.toHaveBeenCalled();
@@ -171,7 +171,7 @@ describe('GeneralComponent update check lifecycle', () => {
     it('says the version is the latest when the first check finds no update', () => {
       const { result, finish } = start({});
       finish({ UpdateCheckFinished: '2026-11-19T02:00:00Z', UpdateCheckError: null });
-      expect(result()).toBe('You are running the latest version');
+      expect(result()).toBe('Você está executando a versão mais recente');
     });
 
     it('shows no result when the check found an update, as the update is offered instead', () => {
@@ -267,7 +267,9 @@ describe('GeneralComponent database encryption and preload settings', () => {
         { Path: '/opt/duplicati/preload.json', Exists: true },
       ],
     });
-    expect(element.querySelector('.database-encryption')?.textContent).toContain('The server database is encrypted.');
+    expect(element.querySelector('.database-encryption')?.textContent).toContain(
+      'O banco de dados do servidor esta encriptado'
+    );
     const items = Array.from(element.querySelectorAll('.preload-paths li')).map((x) => [
       x.querySelector('code')?.textContent,
       x.querySelector('span')?.textContent?.trim(),

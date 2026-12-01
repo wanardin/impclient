@@ -56,7 +56,7 @@ describe('Restore backup list search', () => {
     input.value = '  PHO ';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('sh-card[class*="actionable"] h3').length).toBe(1 + 2);
+    expect(fixture.nativeElement.querySelectorAll('sh-card[class*="actionable"] h3').length).toBe(1);
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Photos');
     expect(text).not.toContain('Documents');

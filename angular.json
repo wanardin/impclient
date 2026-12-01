@@ -269,5 +269,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

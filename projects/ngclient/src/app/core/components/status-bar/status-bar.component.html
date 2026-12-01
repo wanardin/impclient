@@ -5,10 +5,6 @@
 
   <div class="current-backup-actions">
     <div class="desktop-actions">
-      @if (!isUsingRelay() && !hideConsoleConnectionStatus()) {
-        <app-remote-connectivity-status />
-      }
-
       @if (runningTask()) {
         @if (isStopping()) {
           <button shButton i18n (click)="abort()">
@@ -40,22 +36,43 @@
         (click)="openThrottleSettingsDialog()">
         <sh-icon>speedometer</sh-icon>
       </button>
+
+      <app-service-hub />
+
+      <sh-menu>
+        <button
+          shButton
+          type="button"
+          [shTooltip]="themeMenuLabel()"
+          [attr.aria-label]="themeMenuLabel()">
+          <ng-container *ngTemplateOutlet="themeIcon; context: { $implicit: themeMode() }" />
+        </button>
+
+        <ng-container menu>
+          @for (option of themeOptions; track option.value) {
+            <button
+              type="button"
+              [class.active]="themeMode() === option.value"
+              [attr.aria-current]="themeMode() === option.value ? 'true' : null"
+              (click)="setThemeMode(option.value)">
+              <ng-container *ngTemplateOutlet="themeIcon; context: { $implicit: option.value }" />
+              {{ option.label }}
+              @if (themeMode() === option.value) {
+                <sh-icon suffix>check</sh-icon>
+              }
+            </button>
+          }
+        </ng-container>
+      </sh-menu>
     </div>
 
     <div class="mobile-actions">
       <sh-menu>
         <button shButton type="button" class="small menu-mobile-toggle" aria-label="More options" i18n-aria-label>
-          @if (!isUsingRelay() && !hideConsoleConnectionStatus()) {
-            <app-remote-connectivity-status class="hide-text" [indicatorOnly]="true" />
-          }
           <sh-icon>dots-three-vertical-bold</sh-icon>
         </button>
 
         <ng-container menu>
-          @if (!isUsingRelay() && !hideConsoleConnectionStatus()) {
-            <app-remote-connectivity-status class="in-menu" />
-          }
-
           @if (runningTask()) {
             <button (click)="isStopping() ? abort() : stop()">
               <sh-icon>{{ isStopping() ? 'skull' : 'stop' }}</sh-icon>
@@ -77,3 +94,21 @@
     </div>
   </div>
 </div>
+
+<!-- Icon names must stay literal so the icon font generator includes them. -->
+<ng-template #themeIcon let-mode>
+  @switch (mode) {
+    @case ('light') {
+      <sh-icon>sun</sh-icon>
+    }
+    @case ('dark') {
+      <sh-icon>moon</sh-icon>
+    }
+    @case ('system') {
+      <sh-icon>desktop</sh-icon>
+    }
+    @default {
+      <sh-icon>hard-drives</sh-icon>
+    }
+  }
+</ng-template>

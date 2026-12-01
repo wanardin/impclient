@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { defer } from 'rxjs';
 import { ShipButton } from '@ship-ui/core/ship-button';
@@ -5,22 +6,23 @@ import { ShipDialogService } from '@ship-ui/core/ship-dialog';
 import { ShipIcon } from '@ship-ui/core/ship-icon';
 import { ShipMenu } from '@ship-ui/core/ship-menu';
 import { ShipTooltip } from '@ship-ui/core/ship-tooltip';
-import { ServerSettingsService } from '../../../settings/server-settings.service';
+import { LayoutState, THEME_OPTIONS, ThemeMode } from '../../../layout/layout.state';
 import { DuplicatiServer } from '../../openapi';
 import { ServerStateService } from '../../services/server-state.service';
 import { RelayconfigState } from '../../states/relayconfig.state';
 import { SysinfoState } from '../../states/sysinfo.state';
 import { BackupProgressComponent } from '../backup-progress/backup-progress.component';
 import { MobileMenuToggleComponent } from '../mobile-menu-toggle/mobile-menu-toggle.component';
+import ServiceHubComponent from '../service-hub/service-hub.component';
 import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
-import RemoteConnectivityStatus from './remote-connectivity-status/remote-connectivity-status';
 import { StatusBarState } from './status-bar.state';
 import ThrottleSettingsDialogComponent from './throttle-settings-dialog/throttle-settings-dialog.component';
 
 @Component({
   selector: 'app-status-bar',
   imports: [
-    RemoteConnectivityStatus,
+    NgTemplateOutlet,
+    ServiceHubComponent,
     ShipIcon,
     ShipButton,
     ShipMenu,
@@ -40,7 +42,12 @@ export default class StatusBarComponent {
   #serverState = inject(ServerStateService);
   #relayconfigState = inject(RelayconfigState);
   #sysinfo = inject(SysinfoState);
-  #serverSettings = inject(ServerSettingsService);
+  #layoutState = inject(LayoutState);
+
+  themeMode = this.#layoutState.themeMode;
+  themeOptions = THEME_OPTIONS;
+  currentTheme = computed(() => THEME_OPTIONS.find((option) => option.value === this.themeMode()) ?? THEME_OPTIONS[0]);
+  themeMenuLabel = computed(() => $localize`Theme: ${this.currentTheme().label}`);
 
   clientIsRunning = this.#statusBarState.clientIsRunning;
   isResuming = this.#statusBarState.isResuming;
@@ -48,14 +55,15 @@ export default class StatusBarComponent {
   isStopping = computed(() => this.runningTask() == this.#taskStopRequested());
   #taskStopRequested = signal(-1);
 
-  isUsingRelay = this.#relayconfigState.relayIsEnabled;
-  hideConsoleConnectionStatus = this.#serverSettings.isConsoleConnectionStatusHidden;
-
   openThrottleSettingsDialog() {
     this.#dialog.open(ThrottleSettingsDialogComponent, {
       maxWidth: '550px',
       width: '100%',
     });
+  }
+
+  setThemeMode(mode: ThemeMode) {
+    this.#layoutState.setThemeMode(mode);
   }
 
   openPauseDialog() {

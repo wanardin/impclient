@@ -1,36 +1,8 @@
 <app-status-bar />
 
 <section appPreserveListFocus>
-  <header>
-    <sh-card appKeyboardAction role="link" class="type-a actionable" [routerLink]="['/add-backup']">
-      <img src="assets/images/backup.png" alt="" width="48px" />
-      <div class="text">
-        <h3 i18n>Backups</h3>
-        <p i18n>Keep your data safe at your chosen destination.</p>
-      </div>
-      <button type="button" tabindex="-1" shButton i18n>
-        Create
-        <sh-icon>plus</sh-icon>
-      </button>
-    </sh-card>
-
-    <sh-card appKeyboardAction role="link" class="type-a actionable" [routerLink]="['/restore']">
-      <img src="assets/images/restore.png" alt="" width="48px" />
-      <div class="text">
-        <h3 i18n>Restores</h3>
-        <p i18n>Recover your files from any backup set.</p>
-      </div>
-      <button type="button" tabindex="-1" shButton i18n>
-        Start
-        <sh-icon>arrow-right</sh-icon>
-      </button>
-    </sh-card>
-  </header>
-
   <div class="content">
     <div class="content-header">
-      <h2 i18n>My backups</h2>
-
       @if (backups().length > 0) {
         <div class="actions">
           @if (backups().length > 1) {

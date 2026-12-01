@@ -87,14 +87,26 @@ describe('locale utilities', () => {
     expect(ready).toBe(true);
   });
 
-  it.each([null, 'en-US', 'unsupported-locale'])('does not fetch translations for %s', async (locale) => {
+  it('does not fetch translations for en-US', async () => {
     const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    localStorage.setItem('v1:duplicati:locale', 'en-US');
+
+    expect(getLocale()).toBe('en-US');
+    await whenTranslationsReady();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([null, 'unsupported-locale'])('loads default pt-BR translations for %s', async (locale) => {
+    const json = vi.fn().mockResolvedValue({ translations: {} });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json });
     vi.stubGlobal('fetch', fetchMock);
     if (locale) localStorage.setItem('v1:duplicati:locale', locale);
 
     expect(getLocale()).toBe(DEFAULT_LOCALE);
+    expect(fetchMock).toHaveBeenCalledWith('locale/messages.pt_BR.json');
     await whenTranslationsReady();
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(json).toHaveBeenCalled();
   });
 
   it.each(['network', 'http', 'json'])('allows startup after a translation %s failure', async (failure) => {

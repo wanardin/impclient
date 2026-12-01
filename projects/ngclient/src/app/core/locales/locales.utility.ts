@@ -33,7 +33,7 @@ export function getLocale(): Locales {
     LOCALE_MAP[locale.split('-')[0]] ?? // Map unknown specific locales to base language
     DEFAULT_LOCALE;
 
-  if (locale === DEFAULT_LOCALE) {
+  if (locale === 'en-US') {
     translationsReady = Promise.resolve();
     return locale;
   }

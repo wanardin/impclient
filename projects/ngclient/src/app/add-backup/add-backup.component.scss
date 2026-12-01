@@ -4,12 +4,18 @@
   display: block;
 }
 
+h2 {
+  font: var(--title-30);
+  text-align: center;
+  padding: p2r(32);
+}
+
 section {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: p2r(32);
-  padding: p2r(32 0);
+  gap: p2r(16);
+  padding: p2r(32 16);
 }
 
 div.backup-types {
@@ -44,5 +50,12 @@ sh-card {
     text-wrap: balance;
     text-align: center;
     width: 75%;
+  }
+
+  a[shButton] {
+    min-width: p2r(230);
+    max-width: 100%;
+    justify-content: center;
+    margin-top: auto;
   }
 }

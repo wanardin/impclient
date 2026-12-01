@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ShipDialogService } from '@ship-ui/core/ship-dialog';
 import { afterEach, describe, expect, it } from 'vitest';
-import ServiceHubComponent from '../core/components/service-hub/service-hub.component';
 import { AppAuthState } from '../core/states/app-auth.state';
 import { BackupsState } from '../core/states/backups.state';
 import { IdleLogoutState } from '../core/states/idle-logout.state';
@@ -56,9 +55,7 @@ describe('LayoutComponent sidenav links', () => {
         { provide: RemoteControlState, useValue: { state: signal('unknown') } },
       ],
     });
-    // The service hub pulls in its own server states; it is not part of the sidenav links.
     TestBed.overrideComponent(LayoutComponent, {
-      remove: { imports: [ServiceHubComponent] },
       add: { schemas: [NO_ERRORS_SCHEMA] },
     });
     const fixture = TestBed.createComponent(LayoutComponent);

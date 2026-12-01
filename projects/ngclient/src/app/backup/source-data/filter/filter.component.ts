@@ -47,43 +47,43 @@ type FileGroupTypeMap = {
 
 const EXPRESSION_OPTIONS: ExpressionTypeMap[] = [
   {
-    key: 'Excludes folders where name contains',
+    key: 'Excluir pastas cujo nome contém',
     value: '-FolderNameIncludes',
   },
   {
-    key: 'Excludes folder',
+    key: 'Excluir pasta',
     value: '-Folder',
   },
   {
-    key: 'Excludes files where name contains',
+    key: 'Excluir arquivos cujo nome contém',
     value: '-FileNameIncludes',
   },
   {
-    key: 'Excludes file extension',
+    key: 'Excluir extensão de arquivo',
     value: '-Extension',
   },
   {
-    key: 'Excludes files where name matches regex',
+    key: 'Excluir arquivos cujo nome corresponde à regex',
     value: '-Regex',
   },
   {
-    key: 'Includes files where name matches regex',
+    key: 'Incluir arquivos cujo nome corresponde à regex',
     value: '+Regex',
   },
   {
-    key: 'Excludes file group',
+    key: 'Excluir grupo de arquivos',
     value: '-FileGroup',
   },
   {
-    key: 'Includes expression',
+    key: 'Incluir expressão',
     value: '+Expression',
   },
   {
-    key: 'Excludes expression',
+    key: 'Excluir expressão',
     value: '-Expression',
   },
   {
-    key: 'None',
+    key: 'Nenhum',
     value: '-Unknown',
   },
 ] as const;
@@ -91,27 +91,27 @@ const EXPRESSION_OPTIONS: ExpressionTypeMap[] = [
 const FILE_GROUP_OPTIONS: FileGroupTypeMap[] = [
   {
     key: 'Applications',
-    value: 'Applications',
+    value: 'Aplicativos',
   },
   {
     key: 'CacheFiles',
-    value: 'Cache Files',
+    value: 'Arquivos de cache',
   },
   {
     key: 'TemporaryFiles',
-    value: 'Temporary Files',
+    value: 'Arquivos temporários',
   },
   {
     key: 'OperatingSystem',
-    value: 'Operating System',
+    value: 'Sistema operacional',
   },
   {
     key: 'SystemFiles',
-    value: 'System Files',
+    value: 'Arquivos do sistema',
   },
   {
     key: 'DefaultExcludes',
-    value: 'Standard Excludes',
+    value: 'Exclusões padrão',
   },
 ];
 

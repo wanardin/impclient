@@ -7,7 +7,6 @@ import { Router, RouterLink } from '@angular/router';
 import { ShipAlert, ShipAlertService } from '@ship-ui/core/ship-alert';
 import { ShipButton } from '@ship-ui/core/ship-button';
 import { ShipButtonGroup } from '@ship-ui/core/ship-button-group';
-import { ShipCard } from '@ship-ui/core/ship-card';
 import { ShipChip } from '@ship-ui/core/ship-chip';
 import { ShipDialogService } from '@ship-ui/core/ship-dialog';
 import { ShipFormField } from '@ship-ui/core/ship-form-field';
@@ -46,7 +45,6 @@ import { StartAllDialog } from './start-all-dialog/start-all-dialog';
     NgTemplateOutlet,
     FormField,
     StatusBarComponent,
-    ShipCard,
     ShipButton,
     ShipIcon,
     ShipChip,

@@ -58,15 +58,29 @@ h3 {
 
 .add-new {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: p2r(24);
-  padding: p2r(24);
-  background: var(--base-1);
-  color: var(--primary-8);
+  gap: p2r(16);
+  padding: p2r(32 32 48);
+  width: 100%;
+  max-width: p2r(326);
+  margin: 0 auto;
 
-  sh-icon {
-    font-size: p2r(40);
-    opacity: 0.8;
+  h3 {
+    text-align: center;
+  }
+
+  p {
+    text-wrap: balance;
+    text-align: center;
+    width: 75%;
+  }
+
+  button[shButton] {
+    min-width: p2r(230);
+    max-width: 100%;
+    justify-content: center;
+    margin-top: auto;
   }
 }
 

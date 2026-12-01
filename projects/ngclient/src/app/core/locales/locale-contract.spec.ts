@@ -64,11 +64,11 @@ describe('existing locale contracts', () => {
     'preserves fallback and case sensitivity for %s',
     async (locale) => {
       stored = locale ?? null;
-      expect(resolveLocale(locale)).toBe('en-US');
+      expect(resolveLocale(locale)).toBe('pt-BR');
       expect(mapLocale(locale)).toBe('en');
-      expect(getLocale()).toBe('en-US');
+      expect(getLocale()).toBe('pt-BR');
       await whenTranslationsReady();
-      expect(fetch).not.toHaveBeenCalled();
+      expect(fetch).toHaveBeenCalledExactlyOnceWith('locale/messages.pt_BR.json');
     }
   );
   it('preserves all Day.js registry keys and locale modules', () => {

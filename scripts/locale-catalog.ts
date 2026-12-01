@@ -17,8 +17,8 @@ export type LocaleDefinition = {
   dayjs?: { data: string; key?: string; asset?: false };
 };
 
-export const DEFAULT_LOCALE = 'en-US';
-export const SOURCE_LOCALE = { code: 'en', baseHref: DEFAULT_LOCALE };
+export const DEFAULT_LOCALE = 'pt-BR';
+export const SOURCE_LOCALE = { code: 'en', baseHref: 'en-US' };
 
 // Aliases, regional data and asset membership preserve the existing behavior.
 export const LOCALE_CATALOG: readonly LocaleDefinition[] = [

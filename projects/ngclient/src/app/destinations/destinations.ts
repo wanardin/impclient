@@ -1,5 +1,4 @@
 import { NullableTextControl } from '../backup/general/nullable-text-control';
-import { KeyboardActionDirective } from '../core/directives/keyboard-action.directive';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -38,7 +37,6 @@ import { ConnectionStringsState } from '../core/states/connection-strings.state'
 @Component({
   selector: 'app-destinations',
   imports: [
-    KeyboardActionDirective,
     DestinationListItemComponent,
     DestinationListComponent,
     SingleDestinationComponent,

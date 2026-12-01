@@ -49,6 +49,7 @@ sh-card {
   display: flex;
   flex-direction: column;
   gap: p2r(16);
+  margin-top: p2r(-20);
 
   .content-header {
     padding: p2r(0 32);
