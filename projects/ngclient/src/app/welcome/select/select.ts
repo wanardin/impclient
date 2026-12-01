@@ -1,29 +1,35 @@
 import { KeyboardActionDirective } from '../../core/directives/keyboard-action.directive';
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { ShipButton } from '@ship-ui/core/ship-button';
 import { ShipCheckbox } from '@ship-ui/core/ship-checkbox';
 import { ShipDialog } from '@ship-ui/core/ship-dialog';
 import { ShipIcon } from '@ship-ui/core/ship-icon';
 import { ShipTooltip } from '@ship-ui/core/ship-tooltip';
+import { getAppName } from '../../core/functions/app-name';
 import { RemoteControlState } from '../../settings/remote-control/remote-control.state';
 import { ServerSettingsService } from '../../settings/server-settings.service';
 
 @Component({
   selector: 'app-select',
-  imports: [KeyboardActionDirective, ShipButton, ShipCheckbox, ShipDialog, ShipIcon, ShipTooltip],
+  imports: [KeyboardActionDirective, ShipButton, ShipCheckbox, ShipDialog, ShipIcon, ShipTooltip, FormField],
   templateUrl: './select.html',
   styleUrl: './select.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Select {
+  /** The name of the application, shown in the texts of the page */
+  appName = getAppName();
+
   #serverSettingsService = inject(ServerSettingsService);
   #router = inject(Router);
   #remoteControl = inject(RemoteControlState);
 
   hoveringConnect = signal(false);
-  skipDialogOpen = signal(false);
+  skipDialogIsOpen = signal(false);
   hasConnectionLink = signal(false);
+  connectionLinkField = form(this.hasConnectionLink);
 
   primaryBenefits = [
     $localize`Zero-configuration cloud storage`,
@@ -53,7 +59,7 @@ export default class Select {
   }
 
   openSkipDialog() {
-    this.skipDialogOpen.set(true);
+    this.skipDialogIsOpen.set(true);
   }
 
   connect() {

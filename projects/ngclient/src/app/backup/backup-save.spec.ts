@@ -47,7 +47,7 @@ describe('backup save lifecycle', () => {
     state = TestBed.inject(BackupState);
     state.backupId.set('new');
     state.generalForm.patchValue({ name: 'Original name', encryption: '-' });
-    state.sourceDataForm.controls.path.setValue('/source/');
+    state.sourcePath.set('/source/');
     state.scheduleForm.autoRun().value.set(false);
     state.setTargetUrl('file:///backup');
     TestBed.tick();
@@ -72,7 +72,7 @@ describe('backup save lifecycle', () => {
 
   it('does not reuse a versioned database after switching the new job to Sync', () => {
     state.reusedDatabase.set({ url: 'file:///backup', path: '/shared.sqlite' });
-    state.generalForm.controls.operationType.setValue('Sync');
+    state.operationType.set('Sync');
     state.submit();
     expect(create.mock.calls[0][0].body.Backup.DBPath).toBeUndefined();
     expect(create.mock.calls[0][0].query).toBeUndefined();
@@ -107,7 +107,7 @@ describe('backup save lifecycle', () => {
     if (kind === 'edit') state.backupId.set('42');
     if (kind === 'encrypted')
       state.generalForm.patchValue({ encryption: 'aes', password: 'secret', repeatPassword: 'secret' });
-    if (kind === 'sync') state.generalForm.controls.operationType.setValue('Sync');
+    if (kind === 'sync') state.operationType.set('Sync');
     state.submit();
     expect(open).not.toHaveBeenCalled();
     expect(kind === 'edit' ? update : create).toHaveBeenCalledOnce();
@@ -128,7 +128,7 @@ describe('backup save lifecycle', () => {
     state.toggleSaveConnectionString(0);
     state.submit(true);
     state.generalForm.controls.name.setValue('Edited while waiting');
-    state.sourceDataForm.controls.path.setValue('/later/');
+    state.sourcePath.set('/later/');
     connection.next({ Data: { ID: 8 } });
     connection.complete();
     expect(create.mock.calls[0][0].body.Backup).toMatchObject({

@@ -28,6 +28,7 @@ import { ShipToggle } from '@ship-ui/core/ship-toggle';
 import { ShipTooltip } from '@ship-ui/core/ship-tooltip';
 import { finalize } from 'rxjs';
 import StatusBarComponent from '../core/components/status-bar/status-bar.component';
+import { getAppName } from '../core/functions/app-name';
 import { LANGUAGES, mapLocale } from '../core/locales/locales.utility';
 import { LOCALSTORAGE } from '../core/services/localstorage.token';
 import { AppAuthState } from '../core/states/app-auth.state';
@@ -119,6 +120,9 @@ type TimeTypes = (typeof TIME_OPTIONS)[number]['value'];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class SettingsComponent {
+  /** The name of the application, shown in the texts of the page */
+  appName = getAppName();
+
   #dialog = inject(ShipDialogService);
   #layoutState = inject(LayoutState);
   #sysinfo = inject(SysinfoState);
@@ -162,6 +166,7 @@ export default class SettingsComponent {
   remoteControlState = this.#remoteControlState.state;
   updatingChannel = signal(false);
   updateChannel = signal<UpdateChannel>('');
+  updateChannelField = form(this.updateChannel);
   isUsingRelay = this.#relayConfigState.relayIsEnabled;
   defaultClient = signal(this.#getDefaultClient());
   hasIpcController = this.#sysinfo.hasIpcController;
@@ -221,6 +226,9 @@ export default class SettingsComponent {
   isControllerIpcEnabled = this.#serverSettingsService.isControllerIpcEnabled;
   fileTreeFoldersFirst = this.#fileTreeState.foldersFirst;
   fileTreeCaseSensitiveSort = this.#fileTreeState.caseSensitiveSort;
+  fileTreeSortingForm = form(
+    signal({ foldersFirst: this.fileTreeFoldersFirst(), caseSensitive: this.fileTreeCaseSensitiveSort() })
+  );
 
   setFileTreeFoldersFirst($event: boolean) {
     this.#fileTreeState.setFoldersFirst($event);
@@ -341,6 +349,10 @@ export default class SettingsComponent {
   /** What the toggle shows while the user is asked to confirm; null when it shows the setting */
   #mcpServerToggleOverride = signal<boolean | null>(null);
   mcpServerToggleChecked = computed(() => this.#mcpServerToggleOverride() ?? this.isMcpServerEnabled());
+  mcpServerField = form(
+    linkedSignal(() => this.mcpServerToggleChecked()),
+    (field) => disabled(field, () => this.updatingMcpServerState())
+  );
 
   saveMcpServerState($event: boolean) {
     const enabled = !!$event;

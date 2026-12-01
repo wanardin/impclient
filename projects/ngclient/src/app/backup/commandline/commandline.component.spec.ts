@@ -121,7 +121,7 @@ describe('command execution confirmation and arguments', () => {
       command: 'test',
       arguments: ['/source path', '', '/second'].join(String.fromCharCode(10)),
     });
-    component.filtersField().value.set(['*.txt', '-cache/*', '']);
+    component.filters.set(['*.txt', '-cache/*', '']);
     component.submit();
     confirm.mock.calls[0][0]();
     expect(state.mapFormsToSettings).toHaveBeenCalledExactlyOnceWith(['backup-id', 'backup-name', 'dbpath']);
@@ -192,8 +192,8 @@ describe('command execution confirmation and arguments', () => {
       targetUrl: 'file:///other',
       arguments: 'pattern with spaces',
     });
+    expect(component.backupIdField().value()).toBe('42');
     expect(component.standardFields.value).toEqual({
-      'backup-id': '42',
       'backup-name': 'Saved name',
       dbpath: '/other/db',
     });

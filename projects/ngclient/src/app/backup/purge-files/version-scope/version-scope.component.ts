@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, linkedSignal, signal } from '@angular/core';
 import { disabled, form, FormField } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ShipAlert } from '@ship-ui/core/ship-alert';
@@ -10,6 +10,7 @@ import { ShipIcon } from '@ship-ui/core/ship-icon';
 import { ShipRadio } from '@ship-ui/core/ship-radio';
 import { defer, finalize } from 'rxjs';
 import { ConfirmDialogComponent } from '../../../core/components/confirm-dialog/confirm-dialog.component';
+import { getAppName } from '../../../core/functions/app-name';
 import { DuplicatiServer } from '../../../core/openapi';
 import { BytesPipe } from '../../../core/pipes/byte.pipe';
 import { SysinfoState } from '../../../core/states/sysinfo.state';
@@ -23,6 +24,9 @@ import { PurgeFilesState } from '../purge-files.state';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PurgeVersionScopeComponent {
+  /** The name of the application, shown in the texts of the page */
+  appName = getAppName();
+
   #state = inject(PurgeFilesState);
   #dupServer = inject(DuplicatiServer);
   #sysinfo = inject(SysinfoState);
@@ -34,6 +38,11 @@ export default class PurgeVersionScopeComponent {
   versionScope = this.#state.versionScope;
   versionScopeField = form(this.versionScope);
   specificVersions = this.#state.specificVersions;
+  specificVersionsForm = form(
+    linkedSignal(() =>
+      Object.fromEntries(this.versions().map(({ Version }) => [String(Version), this.isVersionSelected(Version)]))
+    )
+  );
   selectedVersion = this.#state.selectedVersion;
   selectedVersionItem = this.#state.selectedVersionItem;
   selectedPathsArray = this.#state.selectedPathsArray;

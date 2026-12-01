@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DuplicatiServer } from '../../../core/openapi';
-import { DayJsProvider } from '../../../core/providers/dayjs';
 import { BackupsState } from '../../../core/states/backups.state';
 import { GeneralLogComponent } from './general-log.component';
 
@@ -15,7 +14,6 @@ describe('GeneralLogComponent mixed log rows', () => {
       imports: [GeneralLogComponent],
       providers: [
         DecimalPipe,
-        DayJsProvider,
         {
           provide: DuplicatiServer,
           useValue: {
@@ -95,6 +93,29 @@ describe('GeneralLogComponent mixed log rows', () => {
     expect(raw[1].textContent?.trim()).toBe('SocketException: Connection refused');
   });
 
+  it('copies a whole entry from its collapsed header', async () => {
+    const result = { MainOperation: 'Backup', ParsedResult: 'Success', ExaminedFiles: 3 };
+    const fixture = await render([
+      { ID: 1, Type: 'Result', Message: JSON.stringify(result) },
+      { ID: 2, Type: 'Error', Message: 'Failed to connect', Exception: 'SocketException: Connection refused' },
+    ]);
+    const writeText = vi.fn();
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const buttons = fixture.nativeElement.querySelectorAll('header .copy-entry') as NodeListOf<HTMLButtonElement>;
+    expect(buttons).toHaveLength(2);
+
+    buttons[0].click();
+    expect(writeText).toHaveBeenLastCalledWith(JSON.stringify(result, null, 2));
+    buttons[1].click();
+    expect(writeText).toHaveBeenLastCalledWith('Failed to connect\n\nSocketException: Connection refused');
+
+    // Copying does not expand the entry, and the button confirms the copy
+    expect(fixture.componentInstance.openEntry()).toBeNull();
+    fixture.detectChanges();
+    expect(buttons[1].textContent).toContain('Copied');
+    vi.unstubAllGlobals();
+  });
+
   it('never marks raw rows as successful', async () => {
     const fixture = await render([
       { ID: 1, Type: 'Result', Message: JSON.stringify({ MainOperation: 'Backup', ParsedResult: 'Success' }) },
@@ -147,7 +168,6 @@ describe('GeneralLogComponent restore test section', () => {
       imports: [GeneralLogComponent],
       providers: [
         DecimalPipe,
-        DayJsProvider,
         {
           provide: DuplicatiServer,
           useValue: {
@@ -272,7 +292,6 @@ describe('GeneralLogComponent warning suppression preserves the job', () => {
         imports: [GeneralLogComponent],
         providers: [
           DecimalPipe,
-          DayJsProvider,
           {
             provide: DuplicatiServer,
             useValue: {

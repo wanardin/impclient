@@ -119,6 +119,7 @@ export default class DestinationComponent {
   testStates = signal<TestState[]>([]);
 
   targetUrls = this.#backupState.targetUrls;
+  targetForms = form(this.targetUrls);
   synchronizationMode = secondaryDestinationMode;
   synchronizationValues = linkedSignal(() =>
     this.targetUrls().map((target) => {
@@ -406,8 +407,7 @@ export default class DestinationComponent {
   }
 
   isAdvancing = signal(false);
-  databaseChoiceField = form(signal<{ url: string; path: string } | null>(null));
-  databaseChoice = this.databaseChoiceField().value;
+  databaseChoice = signal<{ url: string; path: string } | null>(null);
   databaseLookupError = signal(false);
 
   cancelDatabaseChoice() {

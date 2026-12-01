@@ -68,7 +68,7 @@ describe('OptionsComponent form bindings', () => {
       ],
     });
     state = TestBed.inject(BackupState);
-    state.generalForm.controls.operationType.setValue(sync ? 'Sync' : 'Backup');
+    state.operationType.set(sync ? 'Sync' : 'Backup');
     state.mapOptionsToForms({ Settings: settings } as BackupDto);
     fixture = TestBed.createComponent(OptionsComponent);
     fixture.detectChanges();
@@ -93,9 +93,9 @@ describe('OptionsComponent form bindings', () => {
 
   it('shares advanced option edits with the backup settings', async () => {
     await render([{ Name: '--retry-delay', Value: '10s' }]);
-    const field = fixture.componentInstance.advancedOptionsField;
-    expect(field().value()).toContainEqual(expect.objectContaining({ Name: '--retry-delay', Value: '10s' }));
-    field().value.set([{ Name: '--retry-delay', Value: '20s' }]);
+    const settings = fixture.componentInstance.settings;
+    expect(settings()).toContainEqual(expect.objectContaining({ Name: '--retry-delay', Value: '10s' }));
+    settings.set([{ Name: '--retry-delay', Value: '20s' }]);
 
     expect(state.mapFormsToSettings()).toContainEqual(expect.objectContaining({ Name: '--retry-delay', Value: '20s' }));
   });
