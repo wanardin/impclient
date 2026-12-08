@@ -2,10 +2,12 @@
 @let connectionStringItem = connectionString();
 
 @if (item) {
-  <sh-card [variant]="variant()">
-    <div class="icon">
-      <img [src]="item.icon" [attr.alt]="item.displayName" />
-    </div>
+  <sh-card [variant]="variant()" [class.no-icon]="hideIcon()">
+    @if (!hideIcon()) {
+      <div class="icon">
+        <img [src]="item.icon" [attr.alt]="item.displayName" />
+      </div>
+    }
 
     <div class="name">
       <div class="projected"><ng-content select="[displayName]"></ng-content></div>

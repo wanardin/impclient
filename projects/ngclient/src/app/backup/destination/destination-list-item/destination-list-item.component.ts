@@ -20,6 +20,7 @@ export class DestinationListItemComponent {
   variant = input<ShipCardVariant>('type-b');
   connectionStringId = input<number | null>();
   showAsSource = input(false);
+  hideIcon = input(false);
 
   #connectionStringState = inject(ConnectionStringsState);
 

@@ -56,3 +56,7 @@ Thumbs.db
 src/assets/sh-*.woff2
 src/assets/ship.css
 src/assets/sh.woff2
+
+# Windows deployment build artifacts
+deploy/windows/ngclient/
+deploy/windows/*.msi

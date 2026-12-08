@@ -9,11 +9,12 @@
     <app-destination-list
       [showAsSources]="true"
       [moduleType]="moduleType()"
+      [hideIcon]="true"
       (setDestination)="setDestination($event)"></app-destination-list>
   }
 
   @if (hasDestination) {
-    <app-destination-list-item [targetUrl]="targetUrlModel()" class="current-destination">
+    <app-destination-list-item [targetUrl]="targetUrlModel()" [hideIcon]="true" class="current-destination">
       <button shButton i18n (click)="removeDestination()" type="button">Change</button>
     </app-destination-list-item>
 

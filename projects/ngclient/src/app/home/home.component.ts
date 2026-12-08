@@ -16,7 +16,7 @@ import { ShipProgressBar } from '@ship-ui/core/ship-progress-bar';
 import { ShipSort, ShipTable } from '@ship-ui/core/ship-table';
 import { ShipTooltip } from '@ship-ui/core/ship-tooltip';
 import { catchError, defer, finalize, map, of, take } from 'rxjs';
-import { getBackendIcon, getBackendType } from '../backup/destination/destination.config-utilities';
+import { getBackendType } from '../backup/destination/destination.config-utilities';
 import { getRunAfterName } from '../backup/schedule-v2/run-after';
 import { BackupProgressComponent } from '../core/components/backup-progress/backup-progress.component';
 import { PauseDialogComponent } from '../core/components/status-bar/pause-dialog/pause-dialog.component';
@@ -122,7 +122,6 @@ export default class HomeComponent {
   runningBackupId = this.#statusBarState.runningBackupId;
 
   getBackendType = getBackendType;
-  getBackendIcon = getBackendIcon;
 
   timeType = this.#backupsState.timeType;
 

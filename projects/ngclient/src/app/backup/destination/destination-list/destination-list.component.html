@@ -26,6 +26,7 @@
       appKeyboardAction
       [destination]="option"
       [showAsSource]="showAsSources()"
+      [hideIcon]="hideIcon()"
       (click)="setDestination.emit(option.customKey ?? option.key)">
       <button shButton tabindex="-1" i18n type="button">
         Choose

@@ -19,6 +19,13 @@ sh-card {
   gap: p2r(4 16);
   // padding: p2r(16);
 
+  &.no-icon {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'name actions'
+      'description actions';
+  }
+
   .icon {
     grid-area: icon;
     display: flex;

@@ -31,6 +31,7 @@ export class DestinationListComponent {
 
   showAsSources = input<boolean>(false);
   moduleType = input<RemoteDestinationType>('Backend');
+  hideIcon = input<boolean>(false);
   setDestination = output<string>();
 
   inputForm = form(signal({ destinationSearchTerm: '', showAllDestinations: false }));
