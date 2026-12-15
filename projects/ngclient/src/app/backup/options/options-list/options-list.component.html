@@ -90,7 +90,7 @@
       placeholder="Paste advanced options here, one per line."></textarea>
   } @else {
     @if (selectedSettings().length === 0) {
-      <div class="placeholder">Add a setting above to get started.</div>
+      <div class="placeholder" i18n="@@addSettingAboveToGetStarted">Add a setting above to get started.</div>
     }
 
     @for (item of selectedSettings(); track $index) {

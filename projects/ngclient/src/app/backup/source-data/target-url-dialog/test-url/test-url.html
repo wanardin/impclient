@@ -58,17 +58,17 @@
     } @else if (testResponse()?.action === 'trust-cert') {
       <sh-alert class="simple warn">
         {{ testResponse()?.errorMessage }}
-        <button shButton class="primary small" (click)="useSuggestedUrl()">Approve</button>
+        <button shButton class="primary small" (click)="useSuggestedUrl()" i18n>Approve</button>
       </sh-alert>
     } @else if (testResponse()?.action === 'approve-host-key') {
       <sh-alert class="simple warn">
         {{ testResponse()?.errorMessage }}
-        <button shButton class="primary small" (click)="useSuggestedUrl()">Approve</button>
+        <button shButton class="primary small" (click)="useSuggestedUrl()" i18n>Approve</button>
       </sh-alert>
     } @else if (testResponse()?.action === 'generic-error') {
       <sh-alert class="simple warn">
         {{ testResponse()?.errorMessage }}
-        <button shButton class="primary small" (click)="testDestinationClick()">Test again</button>
+        <button shButton class="primary small" (click)="testDestinationClick()" i18n="@@testAgain">Test again</button>
       </sh-alert>
     }
   }

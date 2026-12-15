@@ -7,6 +7,7 @@ import { ENVIRONMENT_TOKEN } from '../../../environments/environment-token';
 import { mapLocale } from '../locales/locales.utility';
 import { LOCALSTORAGE } from '../services/localstorage.token';
 import { getApiBase } from '../utils/proxy-config.util';
+import { localizeBackendError } from '../utils/backend-error.util';
 import { AppAuthState, dummytoken } from '../states/app-auth.state';
 
 export const httpInterceptor: HttpInterceptorFn = (req, next) => {
@@ -61,7 +62,8 @@ export const httpInterceptor: HttpInterceptorFn = (req, next) => {
       return event;
     }),
     catchError((error) => {
-      const errorMsg = error.error?.Error || `Error Code: ${error.status}, Message: ${error.message}`;
+      const rawErrorMsg = error.error?.Error || `Error Code: ${error.status}, Message: ${error.message}`;
+      const errorMsg = typeof rawErrorMsg === 'string' ? localizeBackendError(rawErrorMsg) : rawErrorMsg;
 
       // Suppress error handling for proxy detection requests
       if (!IS_PROXY_DETECT_REQUEST) {

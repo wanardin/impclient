@@ -16021,6 +16021,22 @@ pela chave do host INFORMADA: <x id="PH_1" equiv-text="reportedhostkey"/>?</targ
         <source>Copy files from the source to the destination without compression or encryption</source>
         <target>Copia arquivos da origem para o destino sem compactação nem criptografia</target>
       </trans-unit>
+      <trans-unit id="errEmptyPath" datatype="html">
+        <source>The value cannot be an empty string. (Parameter &apos;path&apos;)</source>
+        <target>O caminho de destino não pode ficar vazio.</target>
+      </trans-unit>
+      <trans-unit id="errEmptyParameter" datatype="html">
+        <source>The value cannot be an empty string. (Parameter &apos;<x id="param" equiv-text="param"/>&apos;)</source>
+        <target>O campo &quot;<x id="param" equiv-text="param"/>&quot; não pode ficar vazio.</target>
+      </trans-unit>
+      <trans-unit id="testAgain" datatype="html">
+        <source>Test again</source>
+        <target>Testar novamente</target>
+      </trans-unit>
+      <trans-unit id="addSettingAboveToGetStarted" datatype="html">
+        <source>Add a setting above to get started.</source>
+        <target>Adicione uma configuração acima para começar.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

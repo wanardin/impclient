@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ShipDialogService } from '@ship-ui/core/ship-dialog';
 import { defer, Observable, Subscriber } from 'rxjs';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
+import { localizeBackendError } from '../utils/backend-error.util';
 import {
   DestinationTestRequestDto,
   DestinationTestResponseDto,
@@ -574,13 +575,15 @@ with the REPORTED host key: ${reportedhostkey}?`;
     errorMessage: string,
     suppressErrorDialogs: boolean
   ) {
+    const localizedMessage = localizeBackendError(errorMessage);
+
     function sendError() {
       observer.next({
         action: 'generic-error',
         targetUrl,
         testAgain: false,
         destinationIndex,
-        errorMessage,
+        errorMessage: localizedMessage,
       });
       observer.complete();
     }
@@ -594,7 +597,7 @@ with the REPORTED host key: ${reportedhostkey}?`;
       maxWidth: '500px',
       data: {
         title: $localize`Test connection failed`,
-        message: errorMessage,
+        message: localizedMessage,
         cancelText: $localize`OK`,
       },
       closed: (_) => {

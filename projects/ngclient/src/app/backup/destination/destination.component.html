@@ -15,7 +15,7 @@
             <div class="editing-header">
               <h3 i18n>Change destination type</h3>
               <button shButton class="small" (click)="closeCustomList()" type="button">
-                Cancel
+                <span i18n>Cancel</span>
                 <sh-icon>x-bold</sh-icon>
               </button>
             </div>
@@ -28,7 +28,7 @@
                 [targetUrl]="dest.url"
                 [connectionStringId]="dest.connectionStringId"
                 [hideIcon]="true">
-                <button shButton class="small" (click)="changeDestination($index)" type="button">Change</button>
+                <button shButton class="small" (click)="changeDestination($index)" type="button" i18n>Change</button>
 
                 <sh-menu class="actions" (click)="$event.stopPropagation()">
                   <button shButton type="button" class="small icon-only">
@@ -257,7 +257,7 @@
     </div>
 
     <footer footer>
-      <button shButton type="button" (click)="closeTargetUrlDialog(false)">Cancel</button>
+      <button shButton type="button" (click)="closeTargetUrlDialog(false)" i18n>Cancel</button>
 
       <button shButton class="raised primary" type="submit" (click)="closeTargetUrlDialog(true)" i18n>
         Override target URL

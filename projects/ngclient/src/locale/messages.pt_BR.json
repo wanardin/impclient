@@ -1740,6 +1740,10 @@
     "editContentsAsText": "Editar conteúdo como texto",
     "addAnotherDestination": "Adicionar outro destino",
     "operationModeBackupTooltip": "Armazena backups com histórico de versões, desduplicação, compactação e criptografia",
-    "operationModeSyncTooltip": "Copia arquivos da origem para o destino sem compactação nem criptografia"
+    "operationModeSyncTooltip": "Copia arquivos da origem para o destino sem compactação nem criptografia",
+    "errEmptyPath": "O caminho de destino não pode ficar vazio.",
+    "errEmptyParameter": "O campo \"{$param}\" não pode ficar vazio.",
+    "testAgain": "Testar novamente",
+    "addSettingAboveToGetStarted": "Adicione uma configuração acima para começar."
   }
 }
