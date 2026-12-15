@@ -15929,6 +15929,98 @@ pela chave do host INFORMADA: <x id="PH_1" equiv-text="reportedhostkey"/>?</targ
           <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="restoreOrSelectExistingBackup" datatype="html">
+        <source>Or select an existing backup</source>
+        <target>Ou selecione um backup existente</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/ngclient/src/app/restore/restore.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fileAttrReadOnly" datatype="html">
+        <source>ReadOnly</source>
+        <target>Somente leitura</target>
+      </trans-unit>
+      <trans-unit id="fileAttrHidden" datatype="html">
+        <source>Hidden</source>
+        <target>Oculto</target>
+      </trans-unit>
+      <trans-unit id="fileAttrSystem" datatype="html">
+        <source>System</source>
+        <target>Sistema</target>
+      </trans-unit>
+      <trans-unit id="fileAttrDirectory" datatype="html">
+        <source>Directory</source>
+        <target>Diretório</target>
+      </trans-unit>
+      <trans-unit id="fileAttrArchive" datatype="html">
+        <source>Archive</source>
+        <target>Arquivamento</target>
+      </trans-unit>
+      <trans-unit id="fileAttrDevice" datatype="html">
+        <source>Device</source>
+        <target>Dispositivo</target>
+      </trans-unit>
+      <trans-unit id="fileAttrNormal" datatype="html">
+        <source>Normal</source>
+        <target>Normal</target>
+      </trans-unit>
+      <trans-unit id="fileAttrTemporary" datatype="html">
+        <source>Temporary</source>
+        <target>Temporário</target>
+      </trans-unit>
+      <trans-unit id="fileAttrSparseFile" datatype="html">
+        <source>SparseFile</source>
+        <target>Arquivo esparso</target>
+      </trans-unit>
+      <trans-unit id="fileAttrReparsePoint" datatype="html">
+        <source>ReparsePoint</source>
+        <target>Ponto de nova análise</target>
+      </trans-unit>
+      <trans-unit id="fileAttrCompressed" datatype="html">
+        <source>Compressed</source>
+        <target>Compactado</target>
+      </trans-unit>
+      <trans-unit id="fileAttrOffline" datatype="html">
+        <source>Offline</source>
+        <target>Offline</target>
+      </trans-unit>
+      <trans-unit id="fileAttrNotContentIndexed" datatype="html">
+        <source>NotContentIndexed</source>
+        <target>Não indexado</target>
+      </trans-unit>
+      <trans-unit id="fileAttrEncrypted" datatype="html">
+        <source>Encrypted</source>
+        <target>Criptografado</target>
+      </trans-unit>
+      <trans-unit id="fileAttrIntegrityStream" datatype="html">
+        <source>IntegrityStream</source>
+        <target>Fluxo de integridade</target>
+      </trans-unit>
+      <trans-unit id="fileAttrNoScrubData" datatype="html">
+        <source>NoScrubData</source>
+        <target>Sem verificação de dados</target>
+      </trans-unit>
+      <trans-unit id="fileAttrNone" datatype="html">
+        <source>None</source>
+        <target>Nenhum</target>
+      </trans-unit>
+      <trans-unit id="editContentsAsText" datatype="html">
+        <source>Edit contents as text</source>
+        <target>Editar conteúdo como texto</target>
+      </trans-unit>
+      <trans-unit id="addAnotherDestination" datatype="html">
+        <source>Add another destination</source>
+        <target>Adicionar outro destino</target>
+      </trans-unit>
+      <trans-unit id="operationModeBackupTooltip" datatype="html">
+        <source>Store backups with version history, deduplication, compression and encryption</source>
+        <target>Armazena backups com histórico de versões, desduplicação, compactação e criptografia</target>
+      </trans-unit>
+      <trans-unit id="operationModeSyncTooltip" datatype="html">
+        <source>Copy files from the source to the destination without compression or encryption</source>
+        <target>Copia arquivos da origem para o destino sem compactação nem criptografia</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

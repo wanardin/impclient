@@ -154,11 +154,7 @@ export class ServerStatusWebSocketService {
     }
 
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    let port = window.location.port ? `:${window.location.port}` : '';
-
-    if (window.location.port === '4200') {
-      port = ':8200';
-    }
+    const port = window.location.port ? `:${window.location.port}` : '';
 
     const hostname = window.location.hostname;
     const prefix = getApiBase();

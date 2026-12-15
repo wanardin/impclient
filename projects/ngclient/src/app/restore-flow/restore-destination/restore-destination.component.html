@@ -55,6 +55,7 @@
       <app-destination-list-item
         [destination]="option"
         [connectionStringId]="connectionStringId()"
+        [hideIcon]="true"
         class="current-destination">
         <button shButton i18n (click)="removeDestination()" type="button">Change</button>
       </app-destination-list-item>
@@ -77,7 +78,11 @@
     @if (showSavedDestinations()) {
       <section class="saved-destinations" aria-label="Saved destinations" i18n-aria-label>
         @for (saved of savedDestinations(); track saved.ID) {
-          <app-destination-list-item [targetUrl]="saved.BaseUrl" [connectionStringId]="saved.ID" variant="type-a">
+          <app-destination-list-item
+            [targetUrl]="saved.BaseUrl"
+            [connectionStringId]="saved.ID"
+            [hideIcon]="true"
+            variant="type-a">
             @if (saved.Description) {
               <p description>{{ saved.Description }}</p>
             }
@@ -94,7 +99,7 @@
         }
       </section>
     } @else {
-      <app-destination-list (setDestination)="setDestination($event)" />
+      <app-destination-list [hideIcon]="true" (setDestination)="setDestination($event)" />
     }
   }
 

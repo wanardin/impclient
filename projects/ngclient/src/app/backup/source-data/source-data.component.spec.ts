@@ -255,8 +255,8 @@ describe('SourceDataComponent form contracts', () => {
     state.settings.set(settings);
     await settle();
     const summary = fixture.nativeElement.querySelector('.attribute-exclusions');
-    expect(summary?.textContent).toContain('hIdDeN');
-    expect(summary?.textContent).toContain('SYSTEM');
+    expect(summary?.textContent).toContain('Hidden');
+    expect(summary?.textContent).toContain('System');
     expect(summary?.textContent).toContain('Archive');
     expect(state.settings()).toEqual(settings);
     expect(fixture.componentInstance.previewAttributes()).toEqual(['hIdDeN', 'SYSTEM']);

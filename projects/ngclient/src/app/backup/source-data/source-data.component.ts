@@ -34,7 +34,10 @@ import { BackupState } from '../backup.state';
 import { NullableTextControl } from '../general/nullable-text-control';
 import { FiltersComponent } from '../components/filters/filters.component';
 import { getBackendIcon, getRemotePathDisplayName, getSimplePath } from '../destination/destination.config-utilities';
-import { AttributeExclusionsDialog } from './attribute-exclusions-dialog/attribute-exclusions-dialog';
+import {
+  AttributeExclusionsDialog,
+  getFileAttributeLabel,
+} from './attribute-exclusions-dialog/attribute-exclusions-dialog';
 import { IncludePickerDialog, IncludePickerResult } from './include-picker-dialog/include-picker-dialog';
 import { TargetDiskDialog } from './target-disk-dialog/target-disk-dialog';
 import { TargetUrlDialog } from './target-url-dialog/target-url-dialog';
@@ -181,6 +184,7 @@ export default class SourceDataComponent {
       .map((value) => value.trim())
       .filter(Boolean);
   });
+  attributeExclusionLabels = computed(() => this.attributeExclusions().map(getFileAttributeLabel));
   previewAttributes = computed(() =>
     this.attributeExclusions().filter((value) => ['hidden', 'system', 'temporary'].includes(value.toLowerCase()))
   );

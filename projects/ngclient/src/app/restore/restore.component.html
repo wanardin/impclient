@@ -3,6 +3,30 @@
 <section appPreserveListFocus>
   <h2 i18n>Where do you want to restore from?</h2>
 
+  <div class="restore-types">
+    <sh-card class="type-a">
+      <h3 i18n>Direct restore from backup files</h3>
+      <p i18n>Point to your backup files and restore from there.</p>
+      <a shButton class="raised primary" [routerLink]="['/restore-from-files']" i18n>
+        Start
+        <sh-icon>play-circle</sh-icon>
+      </a>
+    </sh-card>
+
+    <sh-card class="type-a">
+      <h3 i18n>Restore from configuration</h3>
+      <p i18n>Load destination from an exported job</p>
+      <a shButton class="raised primary" [routerLink]="['/restore/from-config']" i18n>
+        Start
+        <sh-icon>play-circle</sh-icon>
+      </a>
+    </sh-card>
+  </div>
+
+  @if (backups().length) {
+    <sh-divider i18n="@@restoreOrSelectExistingBackup">Or select an existing backup</sh-divider>
+  }
+
   @defer (when !backupsLoading()) {
     @if (backups().length) {
       @if (showSearch()) {
@@ -25,8 +49,6 @@
 
       @for (backup of filteredBackups(); track backup.Backup.ID ?? backup) {
         <sh-card appKeyboardAction role="link" class="type-a actionable" [routerLink]="['/restore', backup.Backup.ID]">
-          <img src="assets/images/folder.png" alt="" width="48px" />
-
           <div class="text">
             <h3 i18n>{{ backup.Backup.Name ?? 'Backup name missing' }}</h3>
             <p>
@@ -81,30 +103,6 @@
     </div>
   }
 
-  @if (backups().length) {
-    <sh-divider>Or without a local configuration</sh-divider>
-  }
-
-  <div class="restore-types">
-    <sh-card class="type-a">
-      <h3 i18n>Direct restore from backup files</h3>
-      <p i18n>Point to your backup files and restore from there.</p>
-      <a shButton class="raised primary" [routerLink]="['/restore-from-files']" i18n>
-        Start
-        <sh-icon>play-circle</sh-icon>
-      </a>
-    </sh-card>
-
-    <sh-card class="type-a">
-      <h3 i18n>Restore from configuration</h3>
-      <p i18n>Load destination from an exported job</p>
-      <a shButton class="raised primary" [routerLink]="['/restore/from-config']" i18n>
-        Start
-        <sh-icon>play-circle</sh-icon>
-      </a>
-    </sh-card>
-  </div>
-
   @if (restoreDrafts().length) {
     <sh-divider i18n>Or continue a direct restore</sh-divider>
 
@@ -114,7 +112,6 @@
         role="link"
         class="type-a actionable restore-draft"
         [routerLink]="['/restore-draft', draft.id]">
-        <img src="assets/images/backup.png" alt="" width="48px" />
         <div class="text">
           <h3>{{ draft.name ?? draft.targetUrl ?? draft.id }}</h3>
           @if (draft.name && draft.targetUrl) {

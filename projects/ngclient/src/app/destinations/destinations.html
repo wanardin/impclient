@@ -30,6 +30,7 @@
           class="actionable"
           variant="type-a"
           [targetUrl]="option.BaseUrl"
+          [hideIcon]="true"
           (click)="selectDestination(option)">
           <h3 displayName>{{ option.Name || option.BaseUrl }}</h3>
           @if (option.Description) {
@@ -121,13 +122,13 @@
         }
 
         @if (editBaseUrl()) {
-          <app-destination-list-item [targetUrl]="editBaseUrl()" class="selected-backend">
+          <app-destination-list-item [targetUrl]="editBaseUrl()" [hideIcon]="true" class="selected-backend">
             <button shButton i18n (click)="removeDestination()" type="button" class="ghost">Change</button>
           </app-destination-list-item>
 
           <app-single-destination [(targetUrl)]="editBaseUrl" />
         } @else {
-          <app-destination-list (setDestination)="setDestination($event)"></app-destination-list>
+          <app-destination-list [hideIcon]="true" (setDestination)="setDestination($event)"></app-destination-list>
         }
       </sh-card>
 

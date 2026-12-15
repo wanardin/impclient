@@ -220,7 +220,7 @@
         @if (attributeExclusions().length) {
           <p>
             <span i18n>Excluded attributes:</span>
-            {{ attributeExclusions().join(', ') }}
+            {{ attributeExclusionLabels().join(', ') }}
           </p>
         } @else {
           <p i18n>No attribute exclusions configured.</p>

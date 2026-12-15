@@ -19,7 +19,7 @@
                 <sh-icon>x-bold</sh-icon>
               </button>
             </div>
-            <app-destination-list (setDestination)="setDestination($event)"></app-destination-list>
+            <app-destination-list [hideIcon]="true" (setDestination)="setDestination($event)"></app-destination-list>
           </sh-card>
         } @else {
           <sh-toggle-card class="destination-card type-a" [disableToggle]="true" [isActive]="true">
@@ -169,6 +169,7 @@
               class="actionable"
               variant="type-a"
               [targetUrl]="option.BaseUrl"
+              [hideIcon]="true"
               (click)="selectSavedDestination(option)">
               <h3 displayName>{{ option.Name || option.BaseUrl }}</h3>
               @if (option.Description) {
@@ -180,7 +181,7 @@
           }
         </section>
       } @else {
-        <app-destination-list (setDestination)="setDestination($event)"></app-destination-list>
+        <app-destination-list [hideIcon]="true" (setDestination)="setDestination($event)"></app-destination-list>
       }
     }
   }
@@ -189,7 +190,7 @@
     <div class="add-destination-container">
       <button shButton class="secondary" (click)="startAddingNew()" type="button">
         <sh-icon>plus</sh-icon>
-        Add another destination
+        <span i18n="@@addAnotherDestination">Add another destination</span>
       </button>
     </div>
   }

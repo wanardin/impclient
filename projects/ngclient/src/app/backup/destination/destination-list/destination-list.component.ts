@@ -4,11 +4,50 @@ import { form, FormField } from '@angular/forms/signals';
 import { ShipButton } from '@ship-ui/core/ship-button';
 import { ShipFormField } from '@ship-ui/core/ship-form-field';
 import { ShipIcon } from '@ship-ui/core/ship-icon';
-import { ShipToggle } from '@ship-ui/core/ship-toggle';
 import { RemoteDestinationType } from '../../../core/openapi';
 import { DestinationConfigState } from '../../../core/states/destinationconfig.state';
 import { SysinfoState } from '../../../core/states/sysinfo.state';
 import { DestinationListItemComponent } from '../destination-list-item/destination-list-item.component';
+
+const HIDDEN_DESTINATION_KEYS = new Set<string>([
+  's3-sakuracloud',
+  's3-wasabi',
+  's3-linode',
+  's3-blomp',
+  'box',
+  'storjapikey',
+  's3-dincloud',
+  's3-dosya',
+  's3-dunkel',
+  's3-exoscale',
+  'tahoe',
+  's3-digitalocean',
+  'drimecloud',
+  'b2',
+  'filen',
+  's3-hetzner',
+  's3-hosteurope',
+  's3-huawei',
+  's3-synologyc2',
+  's3-storadera',
+  's3-selectel',
+  's3-seagatelyve',
+  's3-scaleway',
+  's3-rabata',
+  's3-polisystems',
+  'pcloud',
+  's3-ovhcloud',
+  's3-neon',
+  'storjaccessgrant',
+  'jottacloud',
+  's3-ionos',
+  's3-internxt',
+  's3-infomaniak',
+  's3-ibmcos',
+  'e2',
+  's3-impossiblecloud',
+  'duplicati',
+]);
 
 @Component({
   selector: 'app-destination-list',
@@ -19,7 +58,6 @@ import { DestinationListItemComponent } from '../destination-list-item/destinati
     ShipFormField,
     ShipButton,
     ShipIcon,
-    ShipToggle,
   ],
   templateUrl: './destination-list.component.html',
   styleUrl: './destination-list.component.scss',
@@ -54,7 +92,9 @@ export class DestinationListComponent {
   destinationTypeOptionsFocused = computed(() => {
     const knownBackends = this.#sysinfo.backendModules();
     // Patch sortOrder based on deprecation and untested flags
-    const options = this.destinationTypeOptions().map((item) => {
+    const options = this.destinationTypeOptions()
+      .filter((item) => !HIDDEN_DESTINATION_KEYS.has((item.customKey ?? item.key).toLowerCase()))
+      .map((item) => {
       const b = knownBackends.find((x) => x.Key == item.key);
 
       if (b) item = { ...item, sortOrder: b.IsDeprecated ? -1 : b.IsUntested ? -3 : item.sortOrder };

@@ -50,13 +50,17 @@
       <sh-button-group [value]="operationTypeFieldSignal()" (valueChange)="updateOperationType($event)">
         <button value="Backup" type="button" i18n>
           Backup
-          <sh-icon [shTooltip]="'Store backups with version history, deduplication, compression and encryption'">
+          <sh-icon
+            i18n-shTooltip="@@operationModeBackupTooltip"
+            shTooltip="Store backups with version history, deduplication, compression and encryption">
             info
           </sh-icon>
         </button>
         <button value="Sync" type="button" i18n>
           Sync
-          <sh-icon [shTooltip]="'Copy files from the source to the destination without compression or encryption'">
+          <sh-icon
+            i18n-shTooltip="@@operationModeSyncTooltip"
+            shTooltip="Copy files from the source to the destination without compression or encryption">
             info
           </sh-icon>
         </button>
