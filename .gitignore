@@ -60,3 +60,4 @@ src/assets/sh.woff2
 # Windows deployment build artifacts
 deploy/windows/ngclient/
 deploy/windows/*.msi
+deploy/windows/installer/output/
