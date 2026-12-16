@@ -133,16 +133,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" \
               release-assets/imp-save-ngclient.zip \
               release-assets/ImpSave-Setup.exe \
+              --repo "$GITHUB_REPOSITORY" \
               --clobber
-            gh release edit "$TAG" --latest
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --latest
           else
             gh release create "$TAG" \
               release-assets/imp-save-ngclient.zip \
               release-assets/ImpSave-Setup.exe \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
               --title "Imp Save ($TAG)" \
               --notes "Interface Imp Save compilada (imp-save-ngclient.zip) e instalador gráfico para Windows (ImpSave-Setup.exe)." \
               --latest
