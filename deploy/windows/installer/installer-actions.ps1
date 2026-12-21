@@ -21,7 +21,9 @@ param(
 
     [string]$UiRepo = "wanardin/impclient",
 
-    [string]$UiAssetName = "imp-save-ngclient.zip"
+    [string]$UiAssetName = "imp-save-ngclient.zip",
+
+    [string]$PasswordFile = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -125,10 +127,69 @@ function Invoke-FileDownload {
     Write-Log "$Label baixado com sucesso ($sizeMB MB)."
 }
 
+function ConvertTo-Win32Arg {
+    param([string]$Value)
+    $escaped = $Value -replace '(\\*)"', '$1$1\"'
+    $escaped = $escaped -replace '(\\+)$', '$1$1'
+    return '"' + $escaped + '"'
+}
+
+function Set-DuplicatiServicePassword {
+    param(
+        [string]$DuplicatiDir,
+        [string]$Password,
+        [int]$Port
+    )
+
+    if ([string]::IsNullOrEmpty($Password)) {
+        return
+    }
+
+    $serverExe = Join-Path $DuplicatiDir "Duplicati.Server.exe"
+    if (-not (Test-Path $serverExe)) {
+        throw "Executavel Duplicati.Server.exe nao encontrado em: $DuplicatiDir"
+    }
+
+    $serviceDataFolder = "C:\Windows\System32\config\systemprofile\AppData\Local\Duplicati"
+    New-Item -ItemType Directory -Path $serviceDataFolder -Force | Out-Null
+
+    Write-Log "Configurando senha de acesso do servico Imp Save..."
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $serverExe
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.Arguments = @(
+        (ConvertTo-Win32Arg "--server-datafolder=$serviceDataFolder"),
+        (ConvertTo-Win32Arg "--webservice-password=$Password"),
+        "--webservice-reset-jwt-config",
+        "--webservice-port=$Port",
+        "--webservice-interface=loopback"
+    ) -join " "
+
+    $proc = [System.Diagnostics.Process]::Start($psi)
+    try {
+        Start-Sleep -Seconds 6
+    }
+    finally {
+        if ($proc -and -not $proc.HasExited) {
+            $proc.Kill()
+            $proc.WaitForExit(5000) | Out-Null
+        }
+    }
+    Start-Sleep -Seconds 2
+    Write-Log "Senha de acesso configurada no banco do servico."
+}
+
 function Install-ImpSave {
     Write-Log "=== Iniciando instalacao online do Imp Save (Porta: $Port) ==="
     $workDir = Join-Path $env:TEMP ("ImpSaveSetup-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $workDir -Force | Out-Null
+
+    $resolvedPassword = ""
+    if (-not [string]::IsNullOrWhiteSpace($PasswordFile) -and (Test-Path $PasswordFile)) {
+        $resolvedPassword = [System.IO.File]::ReadAllText($PasswordFile, [System.Text.Encoding]::UTF8)
+        Remove-Item -Path $PasswordFile -Force -ErrorAction SilentlyContinue
+    }
 
     try {
         # 1. Resolver e baixar ultima versao do Duplicati
@@ -227,7 +288,12 @@ function Install-ImpSave {
         [System.IO.File]::WriteAllText($preloadPath, $preloadJson, (New-Object System.Text.UTF8Encoding($false)))
         Write-Log "preload.json gravado em: $preloadPath"
 
-        # 8. Configurar e iniciar servico Windows Duplicati
+        # 8. Configurar senha de acesso (se informada no assistente)
+        if (-not [string]::IsNullOrEmpty($resolvedPassword)) {
+            Set-DuplicatiServicePassword -DuplicatiDir $duplicatiDir -Password $resolvedPassword -Port $Port
+        }
+
+        # 9. Configurar e iniciar servico Windows Duplicati
         $serviceExe = Join-Path $duplicatiDir "Duplicati.WindowsService.exe"
         if (-not (Test-Path $serviceExe)) {
             throw "Executavel do servico nao encontrado: $serviceExe"
