@@ -17,6 +17,8 @@ param(
 
     [string]$WebrootBase = "C:\ImpSave\webroot",
 
+    [string]$DataFolder = "C:\ImpSave\data",
+
     [string]$DuplicatiRepo = "duplicati/duplicati",
 
     [string]$UiRepo = "wanardin/impclient",
@@ -134,9 +136,39 @@ function ConvertTo-Win32Arg {
     return '"' + $escaped + '"'
 }
 
+function Test-DuplicatiLogin {
+    param(
+        [int]$Port,
+        [string]$Password,
+        [int]$TimeoutSeconds = 25
+    )
+
+    $body = (@{ Password = $Password; RememberMe = $false } | ConvertTo-Json -Compress)
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+
+    while ((Get-Date) -lt $deadline) {
+        try {
+            $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/v1/auth/login" `
+                -Method Post `
+                -ContentType "application/json" `
+                -Body $body `
+                -UseBasicParsing `
+                -TimeoutSec 5
+            if ($resp.StatusCode -eq 200) {
+                return $true
+            }
+        }
+        catch {
+            Start-Sleep -Milliseconds 700
+        }
+    }
+    return $false
+}
+
 function Set-DuplicatiServicePassword {
     param(
         [string]$DuplicatiDir,
+        [string]$DataFolder,
         [string]$Password,
         [int]$Port
     )
@@ -150,16 +182,15 @@ function Set-DuplicatiServicePassword {
         throw "Executavel Duplicati.Server.exe nao encontrado em: $DuplicatiDir"
     }
 
-    $serviceDataFolder = "C:\Windows\System32\config\systemprofile\AppData\Local\Duplicati"
-    New-Item -ItemType Directory -Path $serviceDataFolder -Force | Out-Null
+    New-Item -ItemType Directory -Path $DataFolder -Force | Out-Null
 
-    Write-Log "Configurando senha de acesso do servico Imp Save..."
+    Write-Log "Configurando senha de acesso do servico Imp Save em: $DataFolder"
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $serverExe
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     $psi.Arguments = @(
-        (ConvertTo-Win32Arg "--server-datafolder=$serviceDataFolder"),
+        (ConvertTo-Win32Arg "--server-datafolder=$DataFolder"),
         (ConvertTo-Win32Arg "--webservice-password=$Password"),
         "--webservice-reset-jwt-config",
         "--webservice-port=$Port",
@@ -167,8 +198,9 @@ function Set-DuplicatiServicePassword {
     ) -join " "
 
     $proc = [System.Diagnostics.Process]::Start($psi)
+    $loginOk = $false
     try {
-        Start-Sleep -Seconds 6
+        $loginOk = Test-DuplicatiLogin -Port $Port -Password $Password -TimeoutSeconds 30
     }
     finally {
         if ($proc -and -not $proc.HasExited) {
@@ -177,7 +209,11 @@ function Set-DuplicatiServicePassword {
         }
     }
     Start-Sleep -Seconds 2
-    Write-Log "Senha de acesso configurada no banco do servico."
+
+    if (-not $loginOk) {
+        throw "Nao foi possivel validar a gravacao da senha no banco do Imp Save ($DataFolder)."
+    }
+    Write-Log "Senha de acesso gravada e validada com sucesso em: $DataFolder"
 }
 
 function Install-ImpSave {
@@ -274,13 +310,14 @@ function Install-ImpSave {
         Copy-Item -Path (Join-Path $uiExtractDir "*") -Destination $installedNgClient -Recurse -Force
         Write-Log "Interface padrao substituida em: $installedNgClient"
 
-        # 7. Gravar preload.json (UTF-8 sem BOM) apontando para o webroot do Imp Save
+        # 7. Gravar preload.json (UTF-8 sem BOM) apontando para o webroot e datafolder do Imp Save
         $preloadPath = Join-Path $duplicatiDir "preload.json"
         $preloadJson = @"
 {
   "args": {
     "*": [
-      "--webservice-webroot=$($WebrootBase.Replace('\', '\\'))"
+      "--webservice-webroot=$($WebrootBase.Replace('\', '\\'))",
+      "--server-datafolder=$($DataFolder.Replace('\', '\\'))"
     ]
   }
 }
@@ -290,7 +327,7 @@ function Install-ImpSave {
 
         # 8. Configurar senha de acesso (se informada no assistente)
         if (-not [string]::IsNullOrEmpty($resolvedPassword)) {
-            Set-DuplicatiServicePassword -DuplicatiDir $duplicatiDir -Password $resolvedPassword -Port $Port
+            Set-DuplicatiServicePassword -DuplicatiDir $duplicatiDir -DataFolder $DataFolder -Password $resolvedPassword -Port $Port
         }
 
         # 9. Configurar e iniciar servico Windows Duplicati
@@ -306,7 +343,7 @@ function Install-ImpSave {
             Start-Sleep -Seconds 2
         }
 
-        & $serviceExe install "--webservice-webroot=$WebrootBase" "--webservice-port=$Port" "--webservice-interface=loopback"
+        & $serviceExe install "--server-datafolder=$DataFolder" "--webservice-webroot=$WebrootBase" "--webservice-port=$Port" "--webservice-interface=loopback"
         if ($LASTEXITCODE -ne 0) {
             throw "Falha ao registrar o servico Duplicati (codigo $LASTEXITCODE)."
         }
@@ -318,6 +355,13 @@ function Install-ImpSave {
         $svcCheck = Get-Service -Name "Duplicati" -ErrorAction SilentlyContinue
         if (-not $svcCheck -or $svcCheck.Status -ne "Running") {
             throw "O servico Duplicati nao permaneceu em execucao (Status: $($svcCheck.Status))."
+        }
+
+        if (-not [string]::IsNullOrEmpty($resolvedPassword)) {
+            if (-not (Test-DuplicatiLogin -Port $Port -Password $resolvedPassword -TimeoutSeconds 25)) {
+                throw "O servico iniciou na porta $Port, mas nao aceitou a senha configurada."
+            }
+            Write-Log "Autenticacao no servico Duplicati validada com sucesso na porta $Port."
         }
         Write-Log "Servico Duplicati ativo na porta $Port."
         Write-Log "=== Instalacao concluida com sucesso! ==="

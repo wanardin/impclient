@@ -411,6 +411,7 @@ begin
         ' -Action Install' +
         ' -Port ' + GetPort('') +
         ' -WebrootBase "' + ExpandConstant('{app}\webroot') + '"' +
+        ' -DataFolder "' + ExpandConstant('{app}\data') + '"' +
         ' -UiRepo "{#UiRepo}"' +
         ' -UiAssetName "{#UiAssetName}"';
 
