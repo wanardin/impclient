@@ -183,16 +183,8 @@ end;
 
 procedure ToggleShowPassword(Sender: TObject);
 begin
-  if ShowPasswordCheck.Checked then
-  begin
-    PasswordEdit.PasswordChar := #0;
-    ConfirmEdit.PasswordChar := #0;
-  end
-  else
-  begin
-    PasswordEdit.PasswordChar := '*';
-    ConfirmEdit.PasswordChar := '*';
-  end;
+  PasswordEdit.Password := not ShowPasswordCheck.Checked;
+  ConfirmEdit.Password := not ShowPasswordCheck.Checked;
 end;
 
 procedure OnGeneratePasswordClick(Sender: TObject);
@@ -271,7 +263,7 @@ begin
   PasswordEdit.Left := 0;
   PasswordEdit.Top := TopPos;
   PasswordEdit.Width := PasswordPage.SurfaceWidth;
-  PasswordEdit.PasswordChar := '*';
+  PasswordEdit.Password := True;
   TopPos := PasswordEdit.Top + PasswordEdit.Height + ScaleY(10);
 
   ConfirmLabel := TNewStaticText.Create(PasswordPage);
@@ -286,7 +278,7 @@ begin
   ConfirmEdit.Left := 0;
   ConfirmEdit.Top := TopPos;
   ConfirmEdit.Width := PasswordPage.SurfaceWidth;
-  ConfirmEdit.PasswordChar := '*';
+  ConfirmEdit.Password := True;
   TopPos := ConfirmEdit.Top + ConfirmEdit.Height + ScaleY(10);
 
   ShowPasswordCheck := TNewCheckBox.Create(PasswordPage);
